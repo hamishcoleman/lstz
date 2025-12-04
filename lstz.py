@@ -4,17 +4,15 @@
 #
 # :dotsctl:
 #   destdir: ~/bin/
-#   dpkg:
-#     - python3-tz
 # ...
 #
 
 import collections
 import datetime
 import os
-import pytz
 import sys
 import yaml
+import zoneinfo
 
 
 default_db = yaml.safe_load("""---
@@ -160,8 +158,8 @@ def test_str_table():
 
 class Zone:
     def __init__(self, name):
-        self.tz = pytz.timezone(name)
-        self.name = self.tz.zone
+        self.tz = zoneinfo.ZoneInfo(name)
+        self.name = self.tz.key
         self.reference = None
         self.home = None
         self.colours = None
@@ -174,7 +172,7 @@ class Zone:
         """Return the offset in hours from the home zone"""
         dt = self.reference
         home_offset = self.home.tz.utcoffset(dt).total_seconds() / 3600
-        self_offset = self.tz.utcoffset(dt).total_seconds() / 3600
+        self_offset = self.tz.utcoffset(dt).seconds / 3600
 
         offset = self_offset - home_offset
 

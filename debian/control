@@ -6,7 +6,6 @@ Standards-Version: 4.6.0
 Build-Depends:
  dh-python,
  python3-pytest,
- python3-tz,
 
 Package: lstz
 Architecture: all

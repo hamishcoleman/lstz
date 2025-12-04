@@ -18,7 +18,6 @@ build-dep:
             flake8 \
             python3-pytest \
             python3-pytest-cov \
-            python3-tz \
 
 install:
 	mkdir -p $(INSTALLDIR)
